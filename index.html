@@ -3,28 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر الضمان | V-Bucks بخصم 50% عن أسعار Epic Games</title>
+  <title>متجر الضمان | شحن V-Bucks بخصم 50% عن Epic Games</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- خلفية الألعاب المتحركة -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <!-- شريط الإعلان العلوي -->
+  <div class="top-ticker">
+    <div class="container ticker-inner">
+      <span>⚡ خصم حقيقي <strong>50%</strong> مقارنة بأسعار <bdi dir="ltr">Epic Games</bdi> الرسمية</span>
+      <span class="ticker-sep">•</span>
+      <span>🛡️ شحن آمن ومضمون 100% لجميع المنصات</span>
+      <span class="ticker-sep">•</span>
+      <span>💬 دعم فوري عبر الواتساب: <bdi dir="ltr">01153334799</bdi></span>
+    </div>
+  </div>
+
   <!-- شريط التنقل -->
   <header class="navbar">
     <div class="container nav-content">
       <a href="#" class="logo">
         <span class="logo-svg" aria-hidden="true">
-          <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="damanGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#00d2ff"/>
-                <stop offset="100%" stop-color="#7b2cbf"/>
+                <stop offset="0%" stop-color="#00e5ff"/>
+                <stop offset="55%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#9333ea"/>
               </linearGradient>
             </defs>
             <path d="M24 3L6 10.5V22.5C6 33.8 13.7 43.2 24 46C34.3 43.2 42 33.8 42 22.5V10.5L24 3Z" fill="url(#damanGrad)" stroke="#ffd166" stroke-width="2.2"/>
             <path d="M16.5 16L24 32L31.5 16H27.2L24 23.5L20.8 16H16.5Z" fill="#ffffff"/>
-            <circle cx="24" cy="12" r="2.2" fill="#ffd166"/>
+            <circle cx="24" cy="11.5" r="2.2" fill="#ffd166"/>
           </svg>
         </span>
         <div class="logo-text">
@@ -51,7 +68,7 @@
         </div>
 
         <button id="cartToggleBtn" class="cart-btn" aria-label="فتح سلة التسوق">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="9" cy="21" r="1"></circle>
             <circle cx="20" cy="21" r="1"></circle>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
@@ -65,54 +82,99 @@
 
   <!-- القسم الرئيسي Hero -->
   <section class="hero">
-    <div class="hero-glow"></div>
     <div class="container hero-grid">
       <div class="hero-text">
         <div class="discount-pill">
           <span class="pulse-dot"></span>
-          أقل من أسعار Epic Games الرسمية بنسبة <strong>50%</strong>
+          <span>أقل من أسعار <bdi dir="ltr">Epic Games</bdi> الرسمية بنسبة <strong>50%</strong></span>
         </div>
+
         <h1>
-          اشحن <span class="gradient-text">V-Bucks</span><br />
+          اشحن <span class="gradient-text" dir="ltr">V-Bucks</span><br />
           بنصف السعر الرسمي تماماً!
         </h1>
+
         <p class="hero-subtitle">
-          احصل على باقات الفيبوكس الأصلية لجميع المنصات (PC، PlayStation، Xbox، Nintendo Switch، الجوال) بتسليم فوري وآمن وبخصم حقيقي 50% مقارنة بمتجر Epic Games.
+          احصل على باقات الفيبوكس الأصلية لجميع المنصات
+          (<bdi dir="ltr">PC</bdi>، <bdi dir="ltr">PlayStation</bdi>، <bdi dir="ltr">Xbox</bdi>، <bdi dir="ltr">Switch</bdi>، والجوال)
+          بتسليم فوري وآمن وبخصم حقيقي 50% عبر <span class="text-gold">متجر الضمان</span>.
         </p>
+
         <div class="hero-cta">
-          <a href="#packages" class="btn btn-primary">تصفح الباقات الآن</a>
-          <a href="#comparison" class="btn btn-secondary">قارن الأسعار</a>
+          <a href="#packages" class="btn btn-primary btn-glow">
+            <span>تصفح الباقات الآن</span>
+            <span aria-hidden="true">⚡</span>
+          </a>
+          <a href="#comparison" class="btn btn-glass">قارن الأسعار</a>
+        </div>
+
+        <!-- شريط المنصات المدعومة -->
+        <div class="platforms-strip">
+          <span class="platforms-label">يعمل على جميع المنصات:</span>
+          <div class="platform-badges">
+            <span class="p-badge">PC</span>
+            <span class="p-badge">PS4 / PS5</span>
+            <span class="p-badge">Xbox</span>
+            <span class="p-badge">Switch</span>
+            <span class="p-badge">Mobile</span>
+          </div>
         </div>
 
         <div class="hero-stats">
           <div class="stat-item">
-            <span class="stat-value">50%</span>
-            <span class="stat-label">توفير فوري عن Epic</span>
+            <span class="stat-value" dir="ltr">50%</span>
+            <span class="stat-label">توفير فوري عن <bdi dir="ltr">Epic</bdi></span>
           </div>
           <div class="stat-item">
-            <span class="stat-value">+25,000</span>
+            <span class="stat-value" dir="ltr">+25,000</span>
             <span class="stat-label">طلب مكتمل بنجاح</span>
           </div>
           <div class="stat-item">
-            <span class="stat-value">دقائق</span>
-            <span class="stat-label">سرعة التسليم</span>
+            <span class="stat-value">5 - 15 د</span>
+            <span class="stat-label">متوسط وقت التسليم</span>
           </div>
         </div>
       </div>
 
+      <!-- بطاقة العرض المميزة -->
       <div class="hero-card-showcase">
         <div class="showcase-card">
+          <div class="showcase-shine" aria-hidden="true"></div>
           <div class="showcase-badge">الأكثر طلباً 🔥</div>
-          <div class="vbuck-coin-large">
-            <span>V</span>
+          <div class="showcase-art">
+            <svg width="112" height="112" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="coinBlue" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7dd3fc"/>
+                  <stop offset="50%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#1e3a8a"/>
+                </linearGradient>
+                <linearGradient id="coinGold" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="50%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="56" fill="url(#heroGlow)"/>
+              <circle cx="60" cy="60" r="42" fill="url(#coinBlue)" stroke="url(#coinGold)" stroke-width="5"/>
+              <circle cx="60" cy="60" r="34" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="6 4"/>
+              <path d="M43 42L60 80L77 42H67.5L60 61L52.5 42H43Z" fill="#ffffff"/>
+              <circle cx="92" cy="28" r="5" fill="#ffd166"/>
+              <circle cx="28" cy="88" r="3.5" fill="#00e5ff"/>
+            </svg>
           </div>
-          <h3>13,500 V-Bucks</h3>
+          <h3 dir="ltr">13,500 V-Bucks</h3>
+          <p class="showcase-sub">الباقة الأسطورية • توفير مضاعف</p>
           <div class="showcase-prices">
-            <span class="old-price" data-usd="89.99">$89.99</span>
-            <span class="new-price" data-usd="45.00">$45.00</span>
+            <span class="old-price" data-usd="89.99" dir="ltr">$89.99</span>
+            <span class="new-price" data-usd="45.00" dir="ltr">$45.00</span>
           </div>
-          <p class="showcase-save">توفر <span data-usd="44.99">$44.99</span> (50% خصم)</p>
-          <button class="btn btn-primary btn-full quick-add-hero" data-id="vb-13500">
+          <p class="showcase-save">توفر <bdi data-usd="44.99" dir="ltr">$44.99</bdi> (خصم 50%)</p>
+          <button class="btn btn-primary btn-full btn-glow quick-add-hero" data-id="vb-13500">
             أضف للسلة بنصف السعر
           </button>
         </div>
@@ -124,9 +186,9 @@
   <section id="packages" class="section">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">باقات الفيبوكس</span>
+        <span class="section-tag">متجر الأبطال</span>
         <h2>اختر باقتك بخصم <span class="highlight">50%</span></h2>
-        <p>جميع الأسعار مخفضة بنسبة 50% مقارنة بالأسعار الرسمية في متجر Epic Games.</p>
+        <p>كل باقة مصممة حسب فئات الندرة — جميع الأسعار أقل بنصف القيمة عن متجر <bdi dir="ltr">Epic Games</bdi> الرسمي.</p>
       </div>
 
       <div id="productsGrid" class="products-grid">
@@ -140,7 +202,7 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">الشفافية أولاً</span>
-        <h2>مقارنة أسعارنا مع <span class="highlight">Epic Games</span></h2>
+        <h2>مقارنة أسعارنا مع <span class="highlight" dir="ltr">Epic Games</span></h2>
         <p>شاهد الفرق الحقيقي والمبلغ الذي توفره في كل عملية شراء.</p>
       </div>
 
@@ -149,8 +211,8 @@
           <thead>
             <tr>
               <th>الباقة</th>
-              <th>سعر Epic Games الرسمي</th>
-              <th>سعر متجرنا (خصم 50%)</th>
+              <th>سعر <bdi dir="ltr">Epic Games</bdi> الرسمي</th>
+              <th>سعر متجر الضمان (خصم 50%)</th>
               <th>المبلغ الذي توفره</th>
               <th>الإجراء</th>
             </tr>
@@ -163,11 +225,11 @@
     </div>
   </section>
 
-  <!-- طريقة الشحن -->
+  <!-- طريقة الشحن + الآيبان -->
   <section id="how-it-works" class="section">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">خطوات بسيطة</span>
+        <span class="section-tag">خطوات بسيطة وسريعة</span>
         <h2>كيف تحصل على الفيبوكس؟</h2>
       </div>
 
@@ -175,16 +237,16 @@
         <div class="step-card">
           <div class="step-number">1</div>
           <h3>اختر الباقة المناسبة</h3>
-          <p>حدد كمية الـ V-Bucks التي تريدها وأضفها إلى سلة التسوق الخاصة بك بنصف السعر الرسمي.</p>
+          <p>حدد كمية الـ <bdi dir="ltr">V-Bucks</bdi> التي تريدها وأضفها إلى سلة التسوق الخاصة بك بنصف السعر الرسمي.</p>
         </div>
         <div class="step-card">
           <div class="step-number">2</div>
           <h3>أدخل بيانات حسابك</h3>
-          <p>اكتب اسم حساب Epic Games الخاص بك واختر المنصة التي تلعب عليها (PC، سوني، إكسبوكس، سويتش).</p>
+          <p>اكتب اسم حساب <bdi dir="ltr">Epic Games</bdi> الخاص بك واختر المنصة التي تلعب عليها.</p>
         </div>
         <div class="step-card">
           <div class="step-number">3</div>
-          <h3>التحويل البنكي والاستلام عبر الواتساب</h3>
+          <h3>التحويل والاستلام عبر الواتساب</h3>
           <p>حوّل المبلغ إلى حسابنا في مصرف الراجحي، ثم أرسل الطلب وإيصال التحويل عبر الواتساب لاستلام الشحن فوراً.</p>
         </div>
       </div>
@@ -192,12 +254,12 @@
       <div class="iban-banner">
         <div class="iban-banner-info">
           <span class="section-tag">بيانات التحويل البنكي</span>
-          <h3>مصرف الراجحي (Al Rajhi Bank)</h3>
-          <p>يمكنك التحويل مباشرة على رقم الآيبان التالي ثم إرسال الإيصال عبر الواتساب:</p>
+          <h3>مصرف الراجحي — <bdi dir="ltr">Al Rajhi Bank</bdi></h3>
+          <p>حوّل مباشرة على رقم الآيبان التالي ثم أرسل الإيصال عبر الواتساب:</p>
         </div>
         <div class="iban-box">
           <span class="iban-code" dir="ltr">SA53 8000 0857 6080 1822 2493</span>
-          <button type="button" class="btn btn-secondary copy-iban-btn" onclick="copyIban()">
+          <button type="button" class="btn btn-primary copy-iban-btn" onclick="copyIban()">
             نسخ الآيبان
           </button>
         </div>
@@ -216,11 +278,11 @@
       <div class="faq-list">
         <div class="faq-item">
           <button class="faq-question">
-            <span>كيف تكون الأسعار أقل بـ 50% من Epic Games؟</span>
+            <span>كيف تكون الأسعار أقل بـ 50% من <bdi dir="ltr">Epic Games</bdi>؟</span>
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>نستفيد من العروض الإقليمية والبطاقات المخفضة بالجملة لنوفر لك نفس باقات V-Bucks الرسمية بنصف السعر تقريباً.</p>
+            <p>نستفيد من العروض الإقليمية والبطاقات المخفضة بالجملة لنوفر لك نفس باقات <bdi dir="ltr">V-Bucks</bdi> الرسمية بنصف السعر تماماً.</p>
           </div>
         </div>
         <div class="faq-item">
@@ -238,16 +300,16 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>ندعم جميع المنصات المرتبطة بحساب Epic Games: الكمبيوتر (PC)، بلايستيشن (PS4/PS5)، إكسبوكس (Xbox)، نينتندو سويتش، والهواتف.</p>
+            <p>ندعم جميع المنصات المرتبطة بحساب <bdi dir="ltr">Epic Games</bdi>: الكمبيوتر، بلايستيشن، إكسبوكس، نينتندو سويتش، والهواتف.</p>
           </div>
         </div>
         <div class="faq-item">
           <button class="faq-question">
-            <span>كم يستغرق وصول الفيبوكس بعد الدفع؟</span>
+            <span>كم يستغرق وصول الفيبوكس بعد التحويل؟</span>
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>عادةً ما يصل الشحن خلال 5 إلى 15 دقيقة من تأكيد الطلب.</p>
+            <p>عادةً ما يصل الشحن خلال 5 إلى 15 دقيقة من إرسال إيصال التحويل عبر الواتساب.</p>
           </div>
         </div>
       </div>
@@ -259,21 +321,29 @@
     <div class="container footer-content">
       <div class="footer-brand">
         <span class="brand">متجر الضمان</span>
-        <p>متجر متخصص في بيع باقات V-Bucks بخصم 50% عن أسعار Epic Games الرسمية. يتم تحديد طريقة الدفع والاستلام عبر الواتساب.</p>
+        <p>متجر متخصص في بيع باقات <bdi dir="ltr">V-Bucks</bdi> بخصم 50% عن أسعار <bdi dir="ltr">Epic Games</bdi> الرسمية. يتم تأكيد الدفع والاستلام عبر الواتساب.</p>
       </div>
       <div class="footer-meta">
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;">
+        <div class="footer-wa-group">
           <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-            دعم واتساب 1: <span dir="ltr">01153334799</span>
+            دعم واتساب 1: <bdi dir="ltr">01153334799</bdi>
           </a>
           <a id="footerWhatsappLink2" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-            دعم واتساب 2: <span dir="ltr">01120300273</span>
+            دعم واتساب 2: <bdi dir="ltr">01120300273</bdi>
           </a>
         </div>
-        <p style="margin-top: 8px;">© 2026 متجر الضمان. جميع الحقوق محفوظة.</p>
+        <p class="copyright">© 2026 متجر الضمان. جميع الحقوق محفوظة.</p>
       </div>
     </div>
   </footer>
+
+  <!-- زر واتساب عائم -->
+  <a id="floatingWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="تواصل معنا عبر الواتساب">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.05 20.16C10.57 20.16 9.11 19.76 7.84 19.01L7.54 18.83L4.42 19.65L5.25 16.61L5.05 16.3C4.23 14.99 3.79 13.47 3.79 11.91C3.79 7.37 7.49 3.67 12.04 3.67C14.24 3.67 16.31 4.53 17.87 6.09C19.42 7.64 20.28 9.71 20.28 11.92C20.28 16.46 16.58 20.16 12.05 20.16ZM16.57 13.99C16.32 13.87 15.11 13.27 14.88 13.19C14.65 13.11 14.49 13.07 14.32 13.31C14.16 13.56 13.68 14.11 13.54 14.27C13.39 14.44 13.25 14.46 13 14.34C12.75 14.21 11.95 13.95 11 13.1C10.26 12.44 9.76 11.63 9.61 11.38C9.47 11.13 9.6 11 9.72 10.87C9.83 10.76 9.97 10.58 10.09 10.44C10.22 10.3 10.26 10.19 10.34 10.03C10.42 9.86 10.38 9.72 10.32 9.59C10.26 9.47 9.76 8.25 9.56 7.75C9.36 7.27 9.15 7.33 9 7.33H8.53C8.36 7.33 8.1 7.39 7.87 7.64C7.64 7.89 7 8.49 7 9.71C7 10.93 7.89 12.11 8.01 12.27C8.14 12.44 9.76 14.95 12.25 16.02C12.84 16.28 13.31 16.43 13.67 16.55C14.27 16.74 14.81 16.71 15.24 16.65C15.72 16.58 16.72 16.05 16.92 15.46C17.13 14.88 17.13 14.38 17.07 14.28C17.01 14.18 16.82 14.11 16.57 13.99Z"/>
+    </svg>
+    <span>دعم مباشر</span>
+  </a>
 
   <!-- درج سلة التسوق -->
   <div id="cartOverlay" class="overlay hidden"></div>
@@ -283,24 +353,22 @@
       <button id="closeCartBtn" class="icon-btn" aria-label="إغلاق السلة">&times;</button>
     </div>
 
-    <div id="cartItems" class="cart-items">
-      <!-- عناصر السلة -->
-    </div>
+    <div id="cartItems" class="cart-items"></div>
 
     <div class="cart-footer">
       <div class="cart-summary-row">
-        <span>السعر لدى Epic Games:</span>
-        <span id="cartOfficialTotal" class="old-price">$0.00</span>
+        <span>السعر لدى <bdi dir="ltr">Epic Games</bdi>:</span>
+        <span id="cartOfficialTotal" class="old-price" dir="ltr">$0.00</span>
       </div>
       <div class="cart-summary-row savings-row">
         <span>إجمالي توفيرك (50%):</span>
-        <span id="cartSavingsTotal">$0.00</span>
+        <span id="cartSavingsTotal" dir="ltr">$0.00</span>
       </div>
       <div class="cart-summary-row total-row">
         <span>الإجمالي المطلوب:</span>
-        <span id="cartTotal">$0.00</span>
+        <span id="cartTotal" dir="ltr">$0.00</span>
       </div>
-      <button id="checkoutOpenBtn" class="btn btn-primary btn-full" disabled>
+      <button id="checkoutOpenBtn" class="btn btn-primary btn-full btn-glow" disabled>
         إتمام الطلب الآن
       </button>
     </div>
@@ -316,7 +384,7 @@
 
       <form id="checkoutForm" class="checkout-form">
         <div class="form-group">
-          <label for="epicUsername">اسم حساب Epic Games (Epic ID)</label>
+          <label for="epicUsername">اسم حساب <bdi dir="ltr">Epic Games (Epic ID)</bdi></label>
           <input type="text" id="epicUsername" placeholder="مثال: NinjaPlayer99" required />
         </div>
 
@@ -341,7 +409,7 @@
           </div>
           <div class="whatsapp-notice" style="margin-top: 10px;">
             <strong>خطوة التأكيد والاستلام:</strong>
-            <p>بعد التحويل (أو لتحديد طريقة دفع أخرى)، أرسل الطلب عبر الواتساب على الرقم <span id="whatsappNumberDisplay" dir="ltr"></span> مع صورة الإيصال لاستلام الفيبوكس.</p>
+            <p>بعد التحويل (أو لتحديد طريقة دفع أخرى)، أرسل الطلب عبر الواتساب على الرقم <bdi id="whatsappNumberDisplay" dir="ltr"></bdi> مع صورة الإيصال لاستلام الفيبوكس.</p>
           </div>
         </div>
 
@@ -352,7 +420,7 @@
           </div>
           <div class="cart-summary-row total-row">
             <span>المبلغ الإجمالي:</span>
-            <span id="modalTotalPrice">$0.00</span>
+            <span id="modalTotalPrice" dir="ltr">$0.00</span>
           </div>
         </div>
 
@@ -362,12 +430,12 @@
       <div id="orderSuccessView" class="order-success hidden">
         <div class="success-icon">✓</div>
         <h4>تم تجهيز طلبك بنجاح!</h4>
-        <p>رقم الطلب: <strong id="orderNumberDisplay">#DM-000000</strong></p>
+        <p>رقم الطلب: <strong id="orderNumberDisplay" dir="ltr">#DM-000000</strong></p>
         <p id="orderSummaryText" class="order-details-text"></p>
         <a id="whatsappOrderLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full" style="margin-bottom: 10px;">
           فتح محادثة الواتساب الآن
         </a>
-        <button id="doneSuccessBtn" class="btn btn-secondary btn-full">العودة للمتجر</button>
+        <button id="doneSuccessBtn" class="btn btn-glass btn-full">العودة للمتجر</button>
       </div>
     </div>
   </div>

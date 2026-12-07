@@ -16,9 +16,9 @@ window.copyIban = function () {
 };
 
 const CURRENCIES = {
-  USD: { symbol: '$', rate: 1, label: 'دولار' },
-  SAR: { symbol: 'ر.س ', rate: 3.75, label: 'ريال' },
-  EGP: { symbol: 'ج.م ', rate: 50.0, label: 'جنيه' },
+  USD: { symbol: '$', rate: 1 },
+  SAR: { symbol: 'ر.س', rate: 3.75 },
+  EGP: { symbol: 'ج.م', rate: 50.0 },
 };
 
 // باقات V-Bucks بخصم 50% مقارنة بأسعار Epic Games الرسمية
@@ -28,8 +28,10 @@ const PRODUCTS = [
     name: '1,000 V-Bucks',
     vbucks: 1000,
     officialUsd: 8.99,
-    bonus: 'مناسبة للـ Battle Pass',
+    bonus: 'مناسبة لشراء الـ Battle Pass',
+    rarity: 'rarity-uncommon',
     popular: false,
+    artType: 'single',
   },
   {
     id: 'vb-2800',
@@ -37,7 +39,9 @@ const PRODUCTS = [
     vbucks: 2800,
     officialUsd: 22.99,
     bonus: 'تشمل بونص إضافي',
+    rarity: 'rarity-rare',
     popular: false,
+    artType: 'stack',
   },
   {
     id: 'vb-5000',
@@ -45,7 +49,9 @@ const PRODUCTS = [
     vbucks: 5000,
     officialUsd: 36.99,
     bonus: 'خيار ممتاز للسكنات النادرة',
+    rarity: 'rarity-epic',
     popular: true,
+    artType: 'bag',
   },
   {
     id: 'vb-13500',
@@ -53,7 +59,9 @@ const PRODUCTS = [
     vbucks: 13500,
     officialUsd: 89.99,
     bonus: 'أكبر توفير (الأكثر طلباً)',
+    rarity: 'rarity-legendary',
     popular: true,
+    artType: 'vault',
   },
   {
     id: 'vb-27000',
@@ -61,20 +69,76 @@ const PRODUCTS = [
     vbucks: 27000,
     officialUsd: 179.98,
     bonus: 'باقة التوفير القصوى للاعبين',
+    rarity: 'rarity-mythic',
     popular: false,
+    artType: 'mega',
   },
   {
     id: 'vb-crew',
     name: 'اشتراك Fortnite Crew',
     vbucks: 1000,
     officialUsd: 11.99,
-    bonus: 'سكن شهري + 1,000 V-Bucks + Battle Pass',
+    bonus: 'سكن شهري + 1,000 V-Bucks + الباس',
+    rarity: 'rarity-crew',
     popular: false,
+    artType: 'crew',
   },
 ].map((item) => ({
   ...item,
   storeUsd: Number((item.officialUsd * 0.5).toFixed(2)),
 }));
+
+function getProductSvg(artType) {
+  switch (artType) {
+    case 'single':
+      return `
+        <svg width="88" height="88" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="38" fill="#0284c7" stroke="#4ade80" stroke-width="4"/>
+          <circle cx="50" cy="50" r="30" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-dasharray="5 3"/>
+          <path d="M36 34L50 68L64 34H56L50 50L44 34H36Z" fill="#fff"/>
+        </svg>`;
+    case 'stack':
+      return `
+        <svg width="88" height="88" viewBox="0 0 100 100" fill="none">
+          <circle cx="38" cy="56" r="28" fill="#1d4ed8" stroke="#38bdf8" stroke-width="3.5"/>
+          <circle cx="62" cy="44" r="30" fill="#0ea5e9" stroke="#bae6fd" stroke-width="4"/>
+          <path d="M50 31L62 59L74 31H67L62 44L57 31H50Z" fill="#fff"/>
+        </svg>`;
+    case 'bag':
+      return `
+        <svg width="88" height="88" viewBox="0 0 100 100" fill="none">
+          <circle cx="30" cy="60" r="22" fill="#6d28d9" stroke="#c084fc" stroke-width="3"/>
+          <circle cx="70" cy="60" r="22" fill="#7e22ce" stroke="#c084fc" stroke-width="3"/>
+          <circle cx="50" cy="42" r="30" fill="#9333ea" stroke="#f0abfc" stroke-width="4"/>
+          <path d="M38 29L50 57L62 29H55L50 42L45 29H38Z" fill="#fff"/>
+        </svg>`;
+    case 'vault':
+      return `
+        <svg width="92" height="92" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="42" fill="rgba(245,158,11,0.18)"/>
+          <circle cx="28" cy="58" r="20" fill="#b45309" stroke="#fde047" stroke-width="3"/>
+          <circle cx="72" cy="58" r="20" fill="#b45309" stroke="#fde047" stroke-width="3"/>
+          <circle cx="50" cy="44" r="31" fill="#0284c7" stroke="#ffd166" stroke-width="4.5"/>
+          <path d="M37 30L50 60L63 30H55.5L50 44L44.5 30H37Z" fill="#fff"/>
+          <circle cx="80" cy="22" r="4" fill="#ffd166"/>
+        </svg>`;
+    case 'mega':
+      return `
+        <svg width="92" height="92" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="42" fill="rgba(244,63,94,0.2)"/>
+          <path d="M22 40L34 22L50 32L66 22L78 40L50 78L22 40Z" fill="#e11d48" stroke="#ffd166" stroke-width="3.5"/>
+          <path d="M38 38L50 62L62 38H55L50 49L45 38H38Z" fill="#fff"/>
+        </svg>`;
+    case 'crew':
+    default:
+      return `
+        <svg width="88" height="88" viewBox="0 0 100 100" fill="none">
+          <rect x="16" y="20" width="68" height="60" rx="16" fill="#0e7490" stroke="#22d3ee" stroke-width="4"/>
+          <path d="M32 58L37 38L50 48L63 38L68 58H32Z" fill="#ffd166"/>
+          <circle cx="50" cy="34" r="4" fill="#fff"/>
+        </svg>`;
+  }
+}
 
 let currentCurrency = 'USD';
 let cart = JSON.parse(localStorage.getItem('vbucks_cart') || '[]');
@@ -107,6 +171,7 @@ const whatsappNumberDisplay = document.getElementById('whatsappNumberDisplay');
 const whatsappOrderLink = document.getElementById('whatsappOrderLink');
 const footerWhatsappLink = document.getElementById('footerWhatsappLink');
 const footerWhatsappLink2 = document.getElementById('footerWhatsappLink2');
+const floatingWaBtn = document.getElementById('floatingWaBtn');
 const toastEl = document.getElementById('toast');
 
 function initWhatsappLinks() {
@@ -120,12 +185,15 @@ function initWhatsappLinks() {
   if (footerWhatsappLink2) {
     footerWhatsappLink2.href = `https://wa.me/${SUPPORT_WHATSAPP_2}?text=${msg}`;
   }
+  if (floatingWaBtn) {
+    floatingWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+  }
 }
 
 function formatPrice(usdAmount) {
   const { symbol, rate } = CURRENCIES[currentCurrency];
   const converted = (usdAmount * rate).toFixed(2);
-  return currentCurrency === 'USD' ? `${symbol}${converted}` : `${converted} ${symbol.trim()}`;
+  return currentCurrency === 'USD' ? `${symbol}${converted}` : `${converted} ${symbol}`;
 }
 
 function showToast(message) {
@@ -150,27 +218,31 @@ function updateHeroPrices() {
 
 function renderProducts() {
   productsGrid.innerHTML = PRODUCTS.map((product) => {
-    const savings = product.officialUsd - product.storeUsd;
+    const savings = Number((product.officialUsd - product.storeUsd).toFixed(2));
     return `
-      <article class="product-card">
+      <article class="product-card ${product.rarity}">
         <div>
-          <span class="product-discount-tag">خصم 50%</span>
-          ${product.popular ? '<span class="product-popular-tag">الأكثر مبيعاً</span>' : ''}
-          <div class="product-icon">V</div>
-          <h3 class="product-title">${product.name}</h3>
+          <div class="card-badges">
+            <span class="product-discount-tag">خصم 50%</span>
+            ${product.popular ? '<span class="product-popular-tag">الأكثر مبيعاً</span>' : '<span></span>'}
+          </div>
+          <div class="product-art" aria-hidden="true">
+            ${getProductSvg(product.artType)}
+          </div>
+          <h3 class="product-title" dir="ltr">${product.name}</h3>
           <p class="product-bonus">${product.bonus}</p>
         </div>
 
         <div>
           <div class="product-pricing">
             <div class="pricing-top">
-              <span class="old-price">${formatPrice(product.officialUsd)}</span>
-              <span class="new-price">${formatPrice(product.storeUsd)}</span>
+              <span class="old-price" dir="ltr">${formatPrice(product.officialUsd)}</span>
+              <span class="new-price" dir="ltr">${formatPrice(product.storeUsd)}</span>
             </div>
-            <div class="product-save">وفر ${formatPrice(savings)} عن Epic Games</div>
+            <div class="product-save">وفر <bdi dir="ltr">${formatPrice(savings)}</bdi> عن <bdi dir="ltr">Epic</bdi></div>
           </div>
 
-          <button class="btn btn-primary btn-full" onclick="addToCart('${product.id}')">
+          <button class="btn btn-primary btn-full btn-glow" onclick="addToCart('${product.id}')">
             أضف للسلة
           </button>
         </div>
@@ -181,15 +253,15 @@ function renderProducts() {
 
 function renderComparisonTable() {
   comparisonTableBody.innerHTML = PRODUCTS.map((product) => {
-    const savings = product.officialUsd - product.storeUsd;
+    const savings = Number((product.officialUsd - product.storeUsd).toFixed(2));
     return `
       <tr>
-        <td><strong>${product.name}</strong></td>
-        <td><span class="old-price">${formatPrice(product.officialUsd)}</span></td>
-        <td><strong style="color: var(--vbuck-gold); font-size: 1.1rem;">${formatPrice(product.storeUsd)}</strong></td>
-        <td><span class="save-pill">${formatPrice(savings)} (50%)</span></td>
+        <td><strong dir="ltr">${product.name}</strong></td>
+        <td><span class="old-price" dir="ltr">${formatPrice(product.officialUsd)}</span></td>
+        <td><strong style="color: var(--vbuck-gold); font-size: 1.1rem;" dir="ltr">${formatPrice(product.storeUsd)}</strong></td>
+        <td><span class="save-pill"><bdi dir="ltr">${formatPrice(savings)}</bdi> (50%)</span></td>
         <td>
-          <button class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.9rem;" onclick="addToCart('${product.id}')">
+          <button class="btn btn-glass" style="padding: 8px 16px; font-size: 0.9rem;" onclick="addToCart('${product.id}')">
             اطلب الآن
           </button>
         </td>
@@ -223,8 +295,8 @@ function renderCart() {
     return `
       <div class="cart-item">
         <div class="cart-item-info">
-          <h4>${product.name}</h4>
-          <span class="cart-item-price">${formatPrice(product.storeUsd * entry.qty)}</span>
+          <h4 dir="ltr">${product.name}</h4>
+          <span class="cart-item-price" dir="ltr">${formatPrice(product.storeUsd * entry.qty)}</span>
         </div>
         <div class="cart-item-controls">
           <button class="qty-btn" onclick="changeQty('${product.id}', -1)" aria-label="إنقاص">-</button>
@@ -356,7 +428,7 @@ checkoutForm.addEventListener('submit', (e) => {
   const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
 
   orderNumberDisplay.textContent = orderNum;
-  orderSummaryText.textContent = `سيتم تحويلك إلى واتساب متجر الضمان (+${WHATSAPP_NUMBER}) لتحديد طريقة الدفع واستلام الشحن لحساب (${epicId}) على منصة (${platform}).`;
+  orderSummaryText.textContent = `سيتم تحويلك إلى واتساب متجر الضمان (01153334799) لتأكيد التحويل واستلام الشحن لحساب (${epicId}) على منصة (${platform}).`;
   whatsappOrderLink.href = waUrl;
 
   cart = [];
