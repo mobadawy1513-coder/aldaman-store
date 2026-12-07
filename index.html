@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر الضمان | V-Bucks بخصم 50% عن أسعار Epic Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- شريط التنقل -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">
+        <span class="logo-svg" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="damanGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00d2ff"/>
+                <stop offset="100%" stop-color="#7b2cbf"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 3L6 10.5V22.5C6 33.8 13.7 43.2 24 46C34.3 43.2 42 33.8 42 22.5V10.5L24 3Z" fill="url(#damanGrad)" stroke="#ffd166" stroke-width="2.2"/>
+            <path d="M16.5 16L24 32L31.5 16H27.2L24 23.5L20.8 16H16.5Z" fill="#ffffff"/>
+            <circle cx="24" cy="12" r="2.2" fill="#ffd166"/>
+          </svg>
+        </span>
+        <div class="logo-text">
+          <span class="brand">متجر الضمان</span>
+          <span class="tagline">شحن مضمون • خصم 50%</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#packages">الباقات</a>
+        <a href="#comparison">مقارنة الأسعار</a>
+        <a href="#how-it-works">طريقة الشحن</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="currency-selector">
+          <label for="currencySelect" class="sr-only">العملة</label>
+          <select id="currencySelect" aria-label="اختر العملة">
+            <option value="USD" selected>دولار ($)</option>
+            <option value="SAR">ريال سعودي (ر.س)</option>
+            <option value="EGP">جنيه مصري (ج.م)</option>
+          </select>
+        </div>
+
+        <button id="cartToggleBtn" class="cart-btn" aria-label="فتح سلة التسوق">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>السلة</span>
+          <span id="cartCount" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي Hero -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="discount-pill">
+          <span class="pulse-dot"></span>
+          أقل من أسعار Epic Games الرسمية بنسبة <strong>50%</strong>
+        </div>
+        <h1>
+          اشحن <span class="gradient-text">V-Bucks</span><br />
+          بنصف السعر الرسمي تماماً!
+        </h1>
+        <p class="hero-subtitle">
+          احصل على باقات الفيبوكس الأصلية لجميع المنصات (PC، PlayStation، Xbox، Nintendo Switch، الجوال) بتسليم فوري وآمن وبخصم حقيقي 50% مقارنة بمتجر Epic Games.
+        </p>
+        <div class="hero-cta">
+          <a href="#packages" class="btn btn-primary">تصفح الباقات الآن</a>
+          <a href="#comparison" class="btn btn-secondary">قارن الأسعار</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-value">50%</span>
+            <span class="stat-label">توفير فوري عن Epic</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">+25,000</span>
+            <span class="stat-label">طلب مكتمل بنجاح</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">دقائق</span>
+            <span class="stat-label">سرعة التسليم</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card-showcase">
+        <div class="showcase-card">
+          <div class="showcase-badge">الأكثر طلباً 🔥</div>
+          <div class="vbuck-coin-large">
+            <span>V</span>
+          </div>
+          <h3>13,500 V-Bucks</h3>
+          <div class="showcase-prices">
+            <span class="old-price" data-usd="89.99">$89.99</span>
+            <span class="new-price" data-usd="45.00">$45.00</span>
+          </div>
+          <p class="showcase-save">توفر <span data-usd="44.99">$44.99</span> (50% خصم)</p>
+          <button class="btn btn-primary btn-full quick-add-hero" data-id="vb-13500">
+            أضف للسلة بنصف السعر
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الباقات -->
+  <section id="packages" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">باقات الفيبوكس</span>
+        <h2>اختر باقتك بخصم <span class="highlight">50%</span></h2>
+        <p>جميع الأسعار مخفضة بنسبة 50% مقارنة بالأسعار الرسمية في متجر Epic Games.</p>
+      </div>
+
+      <div id="productsGrid" class="products-grid">
+        <!-- يتم تعبئة البطاقات عبر JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- جدول مقارنة الأسعار -->
+  <section id="comparison" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">الشفافية أولاً</span>
+        <h2>مقارنة أسعارنا مع <span class="highlight">Epic Games</span></h2>
+        <p>شاهد الفرق الحقيقي والمبلغ الذي توفره في كل عملية شراء.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>الباقة</th>
+              <th>سعر Epic Games الرسمي</th>
+              <th>سعر متجرنا (خصم 50%)</th>
+              <th>المبلغ الذي توفره</th>
+              <th>الإجراء</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody">
+            <!-- يتم تعبئة الجدول عبر JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- طريقة الشحن -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">خطوات بسيطة</span>
+        <h2>كيف تحصل على الفيبوكس؟</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>اختر الباقة المناسبة</h3>
+          <p>حدد كمية الـ V-Bucks التي تريدها وأضفها إلى سلة التسوق الخاصة بك بنصف السعر الرسمي.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>أدخل بيانات حسابك</h3>
+          <p>اكتب اسم حساب Epic Games الخاص بك واختر المنصة التي تلعب عليها (PC، سوني، إكسبوكس، سويتش).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>التحويل البنكي والاستلام عبر الواتساب</h3>
+          <p>حوّل المبلغ إلى حسابنا في مصرف الراجحي، ثم أرسل الطلب وإيصال التحويل عبر الواتساب لاستلام الشحن فوراً.</p>
+        </div>
+      </div>
+
+      <div class="iban-banner">
+        <div class="iban-banner-info">
+          <span class="section-tag">بيانات التحويل البنكي</span>
+          <h3>مصرف الراجحي (Al Rajhi Bank)</h3>
+          <p>يمكنك التحويل مباشرة على رقم الآيبان التالي ثم إرسال الإيصال عبر الواتساب:</p>
+        </div>
+        <div class="iban-box">
+          <span class="iban-code" dir="ltr">SA53 8000 0857 6080 1822 2493</span>
+          <button type="button" class="btn btn-secondary copy-iban-btn" onclick="copyIban()">
+            نسخ الآيبان
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الأسئلة الشائعة -->
+  <section id="faq" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">استفسارات</span>
+        <h2>الأسئلة الشائعة</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>كيف تكون الأسعار أقل بـ 50% من Epic Games؟</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>نستفيد من العروض الإقليمية والبطاقات المخفضة بالجملة لنوفر لك نفس باقات V-Bucks الرسمية بنصف السعر تقريباً.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>هل الشحن آمن على حسابي في فورتنايت؟</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>نعم، جميع الباقات تتم عبر طرق شحن رسمية وآمنة بالكامل ولا تعرض حسابك لأي مخاطر.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>ما المنصات المدعومة؟</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>ندعم جميع المنصات المرتبطة بحساب Epic Games: الكمبيوتر (PC)، بلايستيشن (PS4/PS5)، إكسبوكس (Xbox)، نينتندو سويتش، والهواتف.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>كم يستغرق وصول الفيبوكس بعد الدفع؟</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>عادةً ما يصل الشحن خلال 5 إلى 15 دقيقة من تأكيد الطلب.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand">متجر الضمان</span>
+        <p>متجر متخصص في بيع باقات V-Bucks بخصم 50% عن أسعار Epic Games الرسمية. يتم تحديد طريقة الدفع والاستلام عبر الواتساب.</p>
+      </div>
+      <div class="footer-meta">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;">
+          <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            دعم واتساب 1: <span dir="ltr">01153334799</span>
+          </a>
+          <a id="footerWhatsappLink2" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            دعم واتساب 2: <span dir="ltr">01120300273</span>
+          </a>
+        </div>
+        <p style="margin-top: 8px;">© 2026 متجر الضمان. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- درج سلة التسوق -->
+  <div id="cartOverlay" class="overlay hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="سلة التسوق">
+    <div class="cart-header">
+      <h3>سلة التسوق</h3>
+      <button id="closeCartBtn" class="icon-btn" aria-label="إغلاق السلة">&times;</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+      <!-- عناصر السلة -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>السعر لدى Epic Games:</span>
+        <span id="cartOfficialTotal" class="old-price">$0.00</span>
+      </div>
+      <div class="cart-summary-row savings-row">
+        <span>إجمالي توفيرك (50%):</span>
+        <span id="cartSavingsTotal">$0.00</span>
+      </div>
+      <div class="cart-summary-row total-row">
+        <span>الإجمالي المطلوب:</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button id="checkoutOpenBtn" class="btn btn-primary btn-full" disabled>
+        إتمام الطلب الآن
+      </button>
+    </div>
+  </aside>
+
+  <!-- نافذة إتمام الطلب -->
+  <div id="checkoutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="checkoutTitle">إتمام طلب الشحن</h3>
+        <button id="closeModalBtn" class="icon-btn" aria-label="إغلاق النافذة">&times;</button>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-group">
+          <label for="epicUsername">اسم حساب Epic Games (Epic ID)</label>
+          <input type="text" id="epicUsername" placeholder="مثال: NinjaPlayer99" required />
+        </div>
+
+        <div class="form-group">
+          <label for="platformSelect">المنصة</label>
+          <select id="platformSelect" required>
+            <option value="PC">PC (Epic Games Launcher)</option>
+            <option value="PlayStation">PlayStation (PS4 / PS5)</option>
+            <option value="Xbox">Xbox (One / Series X|S)</option>
+            <option value="Nintendo Switch">Nintendo Switch</option>
+            <option value="Mobile">الجوال (Android / iOS)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <div class="iban-modal-box">
+            <div class="iban-modal-header">
+              <strong>التحويل البنكي — مصرف الراجحي</strong>
+              <button type="button" class="copy-iban-mini" onclick="copyIban()">نسخ الآيبان</button>
+            </div>
+            <div class="iban-code" dir="ltr">SA53 8000 0857 6080 1822 2493</div>
+          </div>
+          <div class="whatsapp-notice" style="margin-top: 10px;">
+            <strong>خطوة التأكيد والاستلام:</strong>
+            <p>بعد التحويل (أو لتحديد طريقة دفع أخرى)، أرسل الطلب عبر الواتساب على الرقم <span id="whatsappNumberDisplay" dir="ltr"></span> مع صورة الإيصال لاستلام الفيبوكس.</p>
+          </div>
+        </div>
+
+        <div class="checkout-summary-box">
+          <div class="cart-summary-row">
+            <span>عدد العناصر:</span>
+            <span id="modalItemCount">0</span>
+          </div>
+          <div class="cart-summary-row total-row">
+            <span>المبلغ الإجمالي:</span>
+            <span id="modalTotalPrice">$0.00</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-whatsapp btn-full">إرسال الطلب عبر الواتساب</button>
+      </form>
+
+      <div id="orderSuccessView" class="order-success hidden">
+        <div class="success-icon">✓</div>
+        <h4>تم تجهيز طلبك بنجاح!</h4>
+        <p>رقم الطلب: <strong id="orderNumberDisplay">#DM-000000</strong></p>
+        <p id="orderSummaryText" class="order-details-text"></p>
+        <a id="whatsappOrderLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full" style="margin-bottom: 10px;">
+          فتح محادثة الواتساب الآن
+        </a>
+        <button id="doneSuccessBtn" class="btn btn-secondary btn-full">العودة للمتجر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار منبثق Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
